@@ -1,0 +1,13 @@
+node_modules/
+dist/
+build/
+coverage/
+*.zip
+*.crx
+*.pem
+*.log
+.env
+.env.*
+.DS_Store
+Thumbs.db
+Desktop.ini
