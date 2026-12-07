@@ -1,27 +1,50 @@
-# Evaluator Extension
+# Auto Evaluator for PUP SIS
 
-A Chrome and Edge Manifest V3 extension for filling rating choices on a faculty evaluation in the [PUP SIS student portal](https://sisstudents.pup.edu.ph/). Review the selected ratings and submit the form yourself.
+Auto Evaluator fills in rating choices on a professor’s evaluation form. You can change any answer afterward. You submit the evaluation through PUP SIS yourself.
 
-## Install
+You’ll need a desktop browser that supports unpacked Chrome extensions, such as Chrome, Edge, or Brave.
 
-1. Clone or download this repository and extract it if needed.
-2. Open `chrome://extensions` in Chrome or `edge://extensions` in Edge.
-3. Enable **Developer mode**, choose **Load unpacked**, and select the extracted folder containing `manifest.json`.
+## Install the extension
 
-To update an unpacked installation, replace its source files with the latest version and click **Reload** on the extension card.
+1. On GitHub, click **Code**, then **Download ZIP**. Extract the ZIP file first.
+2. In your browser, open its extensions page.
 
-## Use
+   | Browser | Address |
+   | --- | --- |
+   | Chrome | `chrome://extensions` |
+   | Edge | `edge://extensions` |
+   | Brave | `brave://extensions` |
 
-1. Sign in to PUP SIS and open the faculty evaluation you want to complete. If SIS opens a separate PUP Survey tab, use the extension there after the questions appear. For an embedded survey on another origin, open the survey in its own tab.
-2. Open the extension popup and choose a rating. **Random** chooses a rating independently for each supported question.
-3. Click **Apply ratings**, check the count in the popup, and review all answers in the portal before submitting.
+3. Turn on **Developer mode** and click **Load unpacked**.
+4. Select the folder that directly contains `manifest.json`. **Auto Evaluator Extension** should appear in your extensions list.
 
-The extension recognizes five-option radio questions labeled Outstanding, Very Satisfactory, Satisfactory, Fair, and Poor, or O, VS, S, F, and P. It also supports the numbered 1–5 radio scale on the PUP Survey faculty evaluation route. If the popup finds no supported questions, wait for the form to appear and retry. If the message persists, the portal may use a different page layout.
+## Fill out an evaluation
 
-The extension uses the active tab after a toolbar action. It stores no credentials, ratings, or evaluation data. It uses no background worker, remote requests, or automatic submission.
+1. Sign in to the [PUP SIS student portal](https://sisstudents.pup.edu.ph/) and open the evaluation for your professor. If PUP Survey opens in a new tab, switch to that tab.
+2. Once the questions are visible, open **Auto Evaluator Extension** from your browser’s **Extensions** menu.
+3. Pick a rating. A fixed rating applies to every question the extension recognizes.
 
-## Development and verification
+   | Rating | Score on numbered forms |
+   | --- | --- |
+   | Outstanding | 5 |
+   | Very Satisfactory | 4 |
+   | Satisfactory | 3 |
+   | Fair | 2 |
+   | Poor | 1 |
 
-There is no build step or package installation. Run `node --test` from the repository root with Node.js 20 or newer. Tests exercise the popup and injected function against simulated browser and page APIs. Confirm live compatibility on a signed-in PUP SIS evaluation.
+   **Random** picks a rating from 1 to 5 separately for each supported question.
 
-Released under the [MIT license](LICENSE).
+4. Click **Apply ratings**. The popup shows how many questions it filled.
+5. Double-check every answer, including any skipped questions. Change any rating that doesn’t reflect your feedback, then submit the form in the portal when you’re ready.
+
+If the popup finds no questions, check that the professor’s form is open and fully loaded. If the survey is embedded in another page and the popup asks for a separate tab, open the survey in its own tab and try again.
+
+## Issues and contributions
+
+Use the repository’s **Issues** tab to report a problem. Include your browser, the steps to reproduce it, and the popup message. Leave out student details and evaluation answers. Pull requests are welcome.
+
+## Disclaimer and license
+
+This extension is provided for educational use and convenience. The author assumes no responsibility for problems caused by using the extension or for its misuse.
+
+The project is available under the [MIT License](LICENSE).
