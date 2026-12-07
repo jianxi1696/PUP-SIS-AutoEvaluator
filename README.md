@@ -6,7 +6,7 @@ A Chrome and Edge Manifest V3 extension for filling rating choices on a faculty 
 
 1. Clone or download this repository and extract it if needed.
 2. Open `chrome://extensions` in Chrome or `edge://extensions` in Edge.
-3. Enable **Developer mode**, choose **Load unpacked**, and select the **Auto Evaluator Extension** folder containing `manifest.json`.
+3. Enable **Developer mode**, choose **Load unpacked**, and select the extracted folder containing `manifest.json`.
 
 ## Use
 

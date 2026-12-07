@@ -4,7 +4,7 @@ const path = require("node:path");
 const vm = require("node:vm");
 const { test } = require("node:test");
 
-const directory = path.join(__dirname, "../Auto Evaluator Extension");
+const directory = path.join(__dirname, "..");
 const manifest = JSON.parse(fs.readFileSync(path.join(directory, "manifest.json"), "utf8"));
 const popup = fs.readFileSync(path.join(directory, "popup.js"), "utf8");
 const setup = (executeScript, value = "2") => {
