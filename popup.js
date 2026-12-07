@@ -27,7 +27,7 @@ evaluateButton.addEventListener("click", async () => {
     statusMessage.textContent = injection?.result?.message ??
       "The page did not respond. Reopen the evaluation and try again.";
   } catch (error) {
-    statusMessage.textContent = `Could not access the evaluation page. ${error.message}`;
+    statusMessage.textContent = `Chrome could not inject into this tab. Open the survey directly and check extension site access. ${error.message}`;
   } finally {
     evaluateButton.disabled = false;
   }

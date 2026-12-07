@@ -29,17 +29,17 @@ const setup = (executeScript, value = "2") => {
 test("popup applies a rating by label through the MV3 injection API", async () => {
   const ratings = ["P", "O", "Fair", "VS", "S"];
   const radios = ratings.map((textContent) => ({
-    name: "question", form: {}, labels: [{ textContent }], checked: false,
+    name: "question", form: {}, labels: [{ textContent }], checked: false, isConnected: true,
     matches: () => false, getClientRects: () => [1],
     click() { this.checked = true; },
   }));
   for (const radio of radios) radio.form = radios[0].form;
-  const group = { querySelectorAll: () => radios };
   const { button, status } = setup(async ({ func, args }) => {
     assert.equal(typeof func, "function");
+    const location = { protocol: "https:", hostname: "survey.pup.edu.ph", pathname: "/apps/evaluation/survey/test" };
     const result = vm.runInNewContext(`(${func})(...${JSON.stringify(args)})`, {
-      location: { protocol: "https:", hostname: "sisstudents.pup.edu.ph" },
-      document: { querySelectorAll: () => [group] },
+      location,
+      document: { location, querySelectorAll: (selector) => selector.startsWith("input") ? radios : [] },
     });
     return [{ result }];
   });
@@ -81,5 +81,31 @@ test("skips DOM access on unrelated sites", async () => {
     }),
   }]);
   await button.click();
-  assert.match(status.textContent, /PUP SIS student portal/);
+  assert.match(status.textContent, /outside PUP SIS/);
+});
+
+test("fills numbered survey questions inside an accessible frame", async () => {
+  const location = { protocol: "https:", hostname: "survey.pup.edu.ph", pathname: "/apps/evaluation/survey/test" };
+  const form = {};
+  const radios = ["1", "4", "3", "5", "2"].map((value) => ({
+    value, name: "q12", form, labels: [], isConnected: true, checked: false,
+    matches: () => false,
+    click() { this.checked = true; },
+  }));
+  const frame = { location, querySelectorAll: (selector) => selector.startsWith("input") ? radios : [] };
+  const document = {
+    location,
+    querySelectorAll: (selector) => selector.startsWith("iframe") ? [{ contentDocument: frame }] : [],
+  };
+  for (const [choice, expected] of [["0", "5"], ["4", "1"], ["5", "4"]]) {
+    for (const radio of radios) radio.checked = false;
+    const { button, status } = setup(async ({ func, args }) => [{
+      result: vm.runInNewContext(`(${func})(...${JSON.stringify(args)})`, {
+        location, document, Math: { floor: Math.floor, random: () => 0.2 },
+      }),
+    }], choice);
+    await button.click();
+    assert.deepEqual(radios.filter((radio) => radio.checked).map((radio) => radio.value), [expected]);
+    assert.match(status.textContent, /1 question/);
+  }
 });

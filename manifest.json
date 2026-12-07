@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Auto Evaluator Extension",
-  "version": "3.1",
+  "version": "3.2",
   "description": "Fill rating choices on a PUP SIS faculty evaluation for review.",
   "action": {
     "default_popup": "popup.html"
